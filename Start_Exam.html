@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان المعياري التطبيقي للكورس (CRS-A570) (CRS-A570) — امتحان أوفلاين v1.3.52</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+        body { margin: 0; background: #e2e8f0; color: #0f172a; line-height: 1.75; }
+        .hidden { display: none !important; }
+        .offline-ribbon { background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%); color: #f8fafc; padding: 8px 22px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .mode-badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+        .mode-official { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+        .mode-practice { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .login-wrap { min-height: calc(100vh - 46px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .login-card { background: #fff; padding: 32px; border-radius: 16px; box-shadow: 0 18px 35px rgba(15,23,42,0.14); width: 100%; max-width: 500px; border-top: 8px solid #1e3a8a; }
+        .brand-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+        .brand-row img { height: 44px; border-radius: 8px; }
+        .field-label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; }
+        .field-input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-weight: 700; outline: none; }
+        .field-input:focus { border-color: #1d4ed8; }
+        .btn { border: none; border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.15s; }
+        .btn-primary { background: #1e3a8a; color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-success { background: #059669; color: #fff; }
+        .btn-success:hover { background: #047857; }
+        .btn-warn { background: #d97706; color: #fff; }
+        .btn-muted { background: #475569; color: #fff; }
+        .sticky-bar { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 4px solid #1e3a8a; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 6px 14px rgba(15,23,42,0.08); }
+        .timer-box { font-family: Consolas, monospace; font-size: 26px; font-weight: 900; color: #dc2626; background: #fef2f2; border: 2px solid #fecaca; padding: 6px 16px; border-radius: 10px; }
+        .exam-container { max-width: 980px; margin: 24px auto 60px auto; padding: 0 16px; }
+        .section-box { background: #fff; border-radius: 14px; padding: 26px; margin-bottom: 22px; border: 1px solid #cbd5e1; box-shadow: 0 4px 10px rgba(15,23,42,0.05); }
+        .section-title { margin: 0 0 14px 0; color: #1e3a8a; border-bottom: 2px solid #dbeafe; padding-bottom: 10px; font-size: 20px; }
+        .notes-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 16px 24px; margin: 0; }
+        .q-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+        .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+        .q-num { background: #1e3a8a; color: #fff; padding: 2px 10px; border-radius: 999px; font-weight: 800; }
+        .q-cat { background: #e0e7ff; color: #3730a3; padding: 2px 10px; border-radius: 999px; font-weight: 700; }
+        .q-text { font-weight: 800; font-size: 16.5px; margin: 6px 0 14px 0; color: #0f172a; }
+        .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+        .opt-label { display: block; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; transition: 0.15s; }
+        .opt-label:hover { background: #eff6ff; border-color: #93c5fd; }
+        input.peer:checked + label.opt-label { background: #1e40af; color: #fff; border-color: #1e40af; font-weight: 800; }
+        textarea.prac-input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fefce8; font-size: 15px; font-weight: 600; font-family: inherit; }
+        textarea.prac-input:focus { background: #fff; border-color: #1d4ed8; outline: none; }
+        .result-banner { background: #ecfdf5; border: 2px solid #10b981; border-radius: 14px; padding: 24px; margin-bottom: 22px; }
+        .fb-item { border-radius: 10px; padding: 14px; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+        .fb-ok { background: #ecfdf5; border-color: #34d399; }
+        .fb-bad { background: #fef2f2; border-color: #f87171; }
+        @media print {
+            .offline-ribbon, .sticky-bar button, .no-print { display: none !important; }
+            body { background: #fff; }
+            .section-box, .q-card { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-ribbon">
+        <span>🏛️ إيكونو ارتقاء | EconoErtiqa — حزمة الامتحان أوفلاين (v1.3.52)</span>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="mode-badge mode-official">🔒 وضع رسمي للتسليم أوفلاين (بدون مفاتيح حلول — يُصدّر ملف إجابة للمعهد)</span>
+            <span style="font-size:12px; color:#cbd5e1;">💾 الحفظ المحلي التلقائي مفعّل</span>
+        </div>
+    </div>
+
+    <div id="login-screen" class="login-wrap">
+        <div class="login-card">
+            <div class="brand-row">
+                <img src="vendor/econoertiqa_logo.png" alt="EconoErtiqa" onerror="this.style.display='none'">
+                <strong style="font-size:18px; color:#1e3a8a;">معهد إيكونو ارتقاء للتدريب</strong>
+            </div>
+            <h2 style="text-align:center; margin:0 0 6px 0; color:#0f172a;">الامتحان المعياري التطبيقي للكورس (CRS-A570)</h2>
+            <p style="text-align:center; color:#475569; font-size:13.5px; margin:0 0 20px 0; font-weight:700;">
+                رمز الامتحان: CRS-A570 | المدة: 90 دقيقة | عدد الأسئلة: 20
+            </p>
+            <div style="margin-bottom:14px;">
+                <label class="field-label">الاسم الثلاثي للمتدرب:</label>
+                <input type="text" id="trainee_name" class="field-input" placeholder="أدخل اسمك الكامل...">
+            </div>
+            <div style="margin-bottom:20px;">
+                <label class="field-label">الرقم التدريبي:</label>
+                <input type="text" id="trainee_id" class="field-input" placeholder="مثال: TR-101">
+            </div>
+            <button type="button" onclick="startExam()" class="btn btn-primary" style="width:100%;">🚀 ابدأ الامتحان وابدأ المؤقت</button>
+        </div>
+    </div>
+
+    <div id="exam-screen" class="hidden">
+        <div class="sticky-bar">
+            <div>
+                <strong style="font-size:17px; color:#1e3a8a;">الامتحان المعياري التطبيقي للكورس (CRS-A570)</strong>
+                <div style="font-size:12.5px; color:#475569;" id="trainee_meta_line"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div id="timer" class="timer-box">00:00:00</div>
+                <button id="submit-btn" type="button" onclick="submitExam(false)" class="btn btn-success">✅ اعتماد وإنهاء الامتحان</button>
+                
+            </div>
+        </div>
+
+        <div class="exam-container">
+            <div id="result-panel" class="result-banner hidden"></div>
+
+            <div class="section-box">
+                <h3 class="section-title">أولاً: معطيات الحالة العملية الشاملة</h3>
+                <p style="font-weight:700; font-size:16px; margin-top:0;">شركة الأفق الصناعية، ميزانية 31/12/2025: أصول متداولة 4,200,000 ريال مقابل التزامات متداولة 6,000,000 ريال، أي صافي رأس مال عامل سالب 1,800,000 ونسبة تداول 0.70. سجلت خسارة تشغيلية 1,500,000 ريال وعجزاً في التدفقات النقدية التشغيلية 900,000 ريال، وتقدّر احتياجها التشغيلي النقدي للسنة القادمة بنفس مبلغ العجز البالغ 900,000 ريال. عليها قرض 2,400,000 ريال يستحق 30/6/2026 دون توقعات واقعية للتجديد أو السداد، كما تموّل جزءاً من أصولها طويلة الأجل بالاقتراض قصير الأجل. تقييم الإدارة للاستمرارية أُعد بتاريخ 15/1/2026 ويغطي تسعة أشهر فقط من تاريخ الميزانية. خطة الإدارة: بيع مستودع بحصيلة متوقعة 1,600,000 ريال دون تقييم مستقل، وإعادة هيكلة 1,000,000 ريال من المديونية بمسودة اتفاق غير موقعة. تنبؤ 2026 يتوقع تدفقاً تشغيلياً 1,100,000 ريال، يقوم على تحصيل 100% من مديونية 800,000 ريال يتجاوز عمرها 180 يوماً. الإيضاح 8 يذكر الظروف وخطة الإدارة، لكنه لا يصرّح بوجود عدم تأكد هام. إجمالي حقوق الملكية 2,000,000 ريال، وهناك دعوى قضائية قائمة بمطالبة 1,800,000 ريال.</p>
+                <ul class="notes-box"><li>1. صافي رأس المال العامل سالب 1,800,000 ريال (6,000,000 التزامات متداولة مقابل 4,200,000 أصول متداولة) ونسبة التداول 0.70.</li><li>2. قرض بقيمة 2,400,000 ريال يستحق 30/6/2026، ولا توجد توقعات واقعية لتجديده أو سداده، ويُموَّل جزء من الأصول طويلة الأجل بالاقتراض قصير الأجل.</li><li>3. تقييم الإدارة مؤرخ 15/1/2026 ويغطي تسعة أشهر من تاريخ الميزانية (حتى 30/9/2026)، أي قصور ثلاثة أشهر عن الحد الأدنى البالغ اثني عشر شهراً.</li><li>4. خطة الإنقاذ تغطي 2,600,000 ريال (بيع مستودع 1,600,000 وإعادة هيكلة 1,000,000) مقابل فجوة تمويلية 3,300,000 ريال (القرض 2,400,000 + الاحتياج التشغيلي 900,000).</li><li>5. تنبؤ 2026 يفترض تدفقاً تشغيلياً 1,100,000 ريال وتحصيلاً كاملاً لمديونية 800,000 ريال عمرها أكثر من 180 يوماً، دون أدلة على التحصيل.</li><li>6. الإيضاح 8 يصف الظروف وخطة الإدارة دون تصريح صريح بأن عدم التأكد هام وقد يمنع تحقيق الأصول وتسوية الالتزامات من النشاط العادي.</li></ul>
+            </div>
+
+            <div class="section-box">
+                <h3 class="section-title">ثانياً: أسئلة المواقف المهنية (50 درجة)</h3>
+                <div class="q-card" id="q_card_1"><div class="q-head"><span class="q-num">سؤال 01</span><span class="q-cat">نطاق المعيار وهدفه</span></div><p class="q-text">ما موضوع معيار التدقيق الدولي 570 كما ورد في المادة العلمية؟</p><div class="opt-grid"><div><input type="radio" name="q1" id="q1_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q1_A" class="opt-label"><b>A)</b> ضمان بقاء المنشأة قادرة على السداد ومنع تصفيتها خلال فترة الارتباط.</label></div><div><input type="radio" name="q1" id="q1_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q1_B" class="opt-label"><b>B)</b> مسؤولية مدقق الحسابات عند تدقيق بيانات مالية فيما يتعلق بملاءمة فرض الاستمرارية المستخدم في إعدادها، بما يشمل دراسة تقييمات الإدارة.</label></div><div><input type="radio" name="q1" id="q1_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q1_C" class="opt-label"><b>C)</b> إلزام الإدارة بإعداد قوائم مالية على أساس التصفية عند ظهور أي مؤشر سلبي.</label></div><div><input type="radio" name="q1" id="q1_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q1_D" class="opt-label"><b>D)</b> وضع قواعد محاسبية لتسجيل الأصول طويلة الأجل والاستهلاك السنوي لها.</label></div></div></div>
+<div class="q-card" id="q_card_2"><div class="q-head"><span class="q-num">سؤال 02</span><span class="q-cat">فرض الاستمرارية ومسؤولية الإدارة</span></div><p class="q-text">فرض الاستمرارية في إعداد البيانات المالية يعني أن المنشأة:</p><div class="opt-grid"><div><input type="radio" name="q2" id="q2_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q2_A" class="opt-label"><b>A)</b> لن تتوقف عن النشاط إطلاقاً خلال السنوات الخمس التالية.</label></div><div><input type="radio" name="q2" id="q2_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q2_B" class="opt-label"><b>B)</b> ملزمة بتحقيق أرباح في كل سنة مالية وإلا سقط الفرض.</label></div><div><input type="radio" name="q2" id="q2_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q2_C" class="opt-label"><b>C)</b> ستصفّي أصولها تدريجياً لتسوية التزاماتها مع الدائنين.</label></div><div><input type="radio" name="q2" id="q2_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q2_D" class="opt-label"><b>D)</b> مستمرة في مزاولة نشاطها في المستقبل القريب، وليست مضطرة ولا لديها النية لتصفية أعمالها أو تقليص حجمها أو البحث عن وسائل للحماية من الدائنين.</label></div></div></div>
+<div class="q-card" id="q_card_3"><div class="q-head"><span class="q-num">سؤال 03</span><span class="q-cat">الأطر التي تفرض تقييماً صريحاً</span></div><p class="q-text">أي إطار ورد في النص كمثال على إطار يفرض صراحة على الإدارة تقييماً محدداً لقدرة المنشأة على الاستمرار؟</p><div class="opt-grid"><div><input type="radio" name="q3" id="q3_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q3_A" class="opt-label"><b>A)</b> معيار المحاسبة الدولي رقم (1) عرض البيانات المالية.</label></div><div><input type="radio" name="q3" id="q3_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q3_B" class="opt-label"><b>B)</b> معيار التدقيق الدولي رقم 570 نفسه.</label></div><div><input type="radio" name="q3" id="q3_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q3_C" class="opt-label"><b>C)</b> أي إطار وطني لا يتضمن نصاً صريحاً عن الاستمرارية.</label></div><div><input type="radio" name="q3" id="q3_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q3_D" class="opt-label"><b>D)</b> لا يوجد إطار يفرض التقييم صراحة، فالمسألة تقدير اختياري دائماً.</label></div></div></div>
+<div class="q-card" id="q_card_4"><div class="q-head"><span class="q-num">سؤال 04</span><span class="q-cat">الحكم الشخصي وحدود التقدير</span></div><p class="q-text">طبيعة تقييم الإدارة لملاءمة فرض الاستمرارية كما يصفها النص هي:</p><div class="opt-grid"><div><input type="radio" name="q4" id="q4_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q4_A" class="opt-label"><b>A)</b> حساب يقيني يمكن التحقق من صحته رياضياً بنسبة 100%.</label></div><div><input type="radio" name="q4" id="q4_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q4_B" class="opt-label"><b>B)</b> نتيجة آلية تُستخرج من قائمة المؤشرات المالية دون حكم.</label></div><div><input type="radio" name="q4" id="q4_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q4_C" class="opt-label"><b>C)</b> حكم شخصي في نقطة زمنية محددة، يعتمد على المعلومات المتاحة عند إعداد التقدير.</label></div><div><input type="radio" name="q4" id="q4_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q4_D" class="opt-label"><b>D)</b> تقدير ثابت لا يتأثر بالأحداث اللاحقة ولا بمدى تعقد المنشأة.</label></div></div></div>
+<div class="q-card" id="q_card_5"><div class="q-head"><span class="q-num">سؤال 05</span><span class="q-cat">الأحداث والظروف المالية</span></div><p class="q-text">أي بند يُصنَّف من الأحداث والظروف المالية الدالة على الشك في الاستمرارية؟</p><div class="opt-grid"><div><input type="radio" name="q5" id="q5_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q5_A" class="opt-label"><b>A)</b> ظهور صافي رأس المال العامل بالسالب وعجز التدفقات النقدية الناتجة من التشغيل.</label></div><div><input type="radio" name="q5" id="q5_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q5_B" class="opt-label"><b>B)</b> خلو المناصب الإدارية العليا مع عدم توافر بديل مناسب.</label></div><div><input type="radio" name="q5" id="q5_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q5_C" class="opt-label"><b>C)</b> فقدان سوق هام أو حق امتياز أو ترخيص.</label></div><div><input type="radio" name="q5" id="q5_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q5_D" class="opt-label"><b>D)</b> عدم الالتزام بمتطلبات كفاية رأس المال.</label></div></div></div>
+<div class="q-card" id="q_card_6"><div class="q-head"><span class="q-num">سؤال 06</span><span class="q-cat">المؤشرات التشغيلية والأخرى</span></div><p class="q-text">أي مجموعة صُنفت مؤشراتها تصنيفاً صحيحاً وفق النص؟</p><div class="opt-grid"><div><input type="radio" name="q6" id="q6_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q6_A" class="opt-label"><b>A)</b> فقدان مورد رئيسي وخلو المناصب الإدارية العليا: مؤشرات مالية.</label></div><div><input type="radio" name="q6" id="q6_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q6_B" class="opt-label"><b>B)</b> عدم الالتزام بكفاية رأس المال والدعاوى القضائية وتغييرات القوانين: أحداث وظروف أخرى.</label></div><div><input type="radio" name="q6" id="q6_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q6_C" class="opt-label"><b>C)</b> صافي رأس المال العامل السالب وتأخر سداد الدائنين: مؤشرات أخرى.</label></div><div><input type="radio" name="q6" id="q6_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q6_D" class="opt-label"><b>D)</b> الدعاوى القضائية وتغيير التشريعات: مؤشرات تشغيلية.</label></div></div></div>
+<div class="q-card" id="q_card_7"><div class="q-head"><span class="q-num">سؤال 07</span><span class="q-cat">العوامل المخففة</span></div><p class="q-text">فقدت منشأة موردها الرئيسي، فعرضت الإدارة مصدر توريد بديلاً. ما التوصيف الصحيح لدور العامل المخفف؟</p><div class="opt-grid"><div><input type="radio" name="q7" id="q7_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q7_A" class="opt-label"><b>A)</b> يستبدل الحاجة إلى أدلة تدقيق كافية ومناسبة على الاستمرارية.</label></div><div><input type="radio" name="q7" id="q7_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q7_B" class="opt-label"><b>B)</b> يلغي أثر الفقدان بمجرد أن تسجله الإدارة في تقييمها.</label></div><div><input type="radio" name="q7" id="q7_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q7_C" class="opt-label"><b>C)</b> يقلل أثر الفقدان لكنه يبقى خاضعاً لفحص واقعية البديل واستمراريته وقدرته على تغطية احتياجات التشغيل، ولا يعفي من أدلة كافية.</label></div><div><input type="radio" name="q7" id="q7_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q7_D" class="opt-label"><b>D)</b> لا قيمة له لأنه لا يعالج مشكلة الاستمرارية أصلاً.</label></div></div></div>
+<div class="q-card" id="q_card_8"><div class="q-head"><span class="q-num">سؤال 08</span><span class="q-cat">فترة تقييم الإدارة</span></div><p class="q-text">تقييم الإدارة في شركة الأفق يغطي الفترة من 31/12/2025 حتى 30/9/2026. ما الإجراء الصحيح للمدقق؟</p><div class="opt-grid"><div><input type="radio" name="q8" id="q8_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q8_A" class="opt-label"><b>A)</b> قبول الفترة لأنها تقدير الإدارة ولا سلطة للمدقق في تعديله.</label></div><div><input type="radio" name="q8" id="q8_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q8_B" class="opt-label"><b>B)</b> تمديد الفترة بنفسه في تقريره دون الرجوع إلى الإدارة.</label></div><div><input type="radio" name="q8" id="q8_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q8_C" class="opt-label"><b>C)</b> اعتبار الفترة كافية لأن الشك يقتصر على القرض المستحق في 30/6/2026.</label></div><div><input type="radio" name="q8" id="q8_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q8_D" class="opt-label"><b>D)</b> طلب تمديد فترة التقييم ثلاثة أشهر لتغطي اثني عشر شهراً على الأقل من تاريخ الميزانية.</label></div></div></div>
+<div class="q-card" id="q_card_9"><div class="q-head"><span class="q-num">سؤال 09</span><span class="q-cat">الفترة التالية لفترة التقييم</span></div><p class="q-text">ما حدود مسؤولية المدقق في الفترة التالية لفترة تقييم الإدارة؟</p><div class="opt-grid"><div><input type="radio" name="q9" id="q9_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q9_A" class="opt-label"><b>A)</b> تصميم إجراءات تدقيق كاملة تغطي كل شهر من الفترة التالية مهما طالت.</label></div><div><input type="radio" name="q9" id="q9_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q9_B" class="opt-label"><b>B)</b> إعداد بيانات مالية متوقعة مفصلة بدلاً من الإدارة.</label></div><div><input type="radio" name="q9" id="q9_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q9_C" class="opt-label"><b>C)</b> الاستفسار من الإدارة عن مدى علمها بأحداث أو ظروف ومخاطر النشاط في تلك الفترة، دون مسؤولية عن تصميم إجراءات أخرى.</label></div><div><input type="radio" name="q9" id="q9_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q9_D" class="opt-label"><b>D)</b> لا مسؤولية إطلاقاً، فلا يُوجه أي استفسار عن تلك الفترة.</label></div></div></div>
+<div class="q-card" id="q_card_10"><div class="q-head"><span class="q-num">سؤال 10</span><span class="q-cat">الإجراءات الإضافية الإلزامية</span></div><p class="q-text">عند وجود أحداث أو ظروف قد تؤدي إلى شك جوهري في قدرة المنشأة على الاستمرار، ما الإجراءات الثلاثة الملزمة؟</p><div class="opt-grid"><div><input type="radio" name="q10" id="q10_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q10_A" class="opt-label"><b>A)</b> فحص خطة الإدارة وإجراءاتها المستقبلية، والحصول على أدلة كافية ومناسبة لتأكيد الشك أو استبعاده، والحصول على إقرارات مكتوبة عن الخطط والإجراءات.</label></div><div><input type="radio" name="q10" id="q10_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q10_B" class="opt-label"><b>B)</b> إعداد تقييم بديل، ثم مقارنة التقييمين، ثم اختيار الأعلى قيمة.</label></div><div><input type="radio" name="q10" id="q10_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q10_C" class="opt-label"><b>C)</b> تعليق الارتباط، ثم طلب تعيين مدقق آخر، ثم إعادة التدقيق من البداية.</label></div><div><input type="radio" name="q10" id="q10_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q10_D" class="opt-label"><b>D)</b> إصدار رأي متحفظ، ثم إبلاغ لجنة المراجعة، ثم إدراج فقرة إيضاحية.</label></div></div></div>
+<div class="q-card" id="q_card_11"><div class="q-head"><span class="q-num">سؤال 11</span><span class="q-cat">الإجراءات التفصيلية والتمويل البديل</span></div><p class="q-text">عرضت شركة الأفق إعادة هيكلة 1,000,000 ريال من مديونيتها بمسودة اتفاق غير موقعة. ما الذي يحوّل هذا العرض إلى دليل مقبول على معالجة مشكلة الاستمرارية؟</p><div class="opt-grid"><div><input type="radio" name="q11" id="q11_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q11_A" class="opt-label"><b>A)</b> اعتماد مبلغ 1,000,000 في الخطة لأن الإدارة أقرّت به كتابياً.</label></div><div><input type="radio" name="q11" id="q11_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q11_B" class="opt-label"><b>B)</b> الاكتفاء بالمسودة لأنها صادرة عن البنك الدائن وتعبّر عن استعداد مؤكد.</label></div><div><input type="radio" name="q11" id="q11_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q11_C" class="opt-label"><b>C)</b> مقارنة المسودة بتقييم الإدارة فقط دون فحص إلزاميتها.</label></div><div><input type="radio" name="q11" id="q11_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q11_D" class="opt-label"><b>D)</b> التأكد من أن الترتيب ملزم وقابل للتنفيذ، مع تقييم القدرة المالية للطرف الممول على إمداد المنشأة بالأموال.</label></div></div></div>
+<div class="q-card" id="q_card_12"><div class="q-head"><span class="q-num">سؤال 12</span><span class="q-cat">تقييم التنبؤات والتدفقات النقدية</span></div><p class="q-text">تنبؤ 2026 يتوقع تدفقاً تشغيلياً سنوياً 1,100,000 ريال، والمحقق حتى 30/9/2026 هو 500,000 ريال. بافتراض توزيع التدفق بالتساوي على السنة، ما مقدار الانحراف السالب عن المتوقع للفترة؟</p><div class="opt-grid"><div><input type="radio" name="q12" id="q12_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q12_A" class="opt-label"><b>A)</b> 100,000 ريال.</label></div><div><input type="radio" name="q12" id="q12_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q12_B" class="opt-label"><b>B)</b> 325,000 ريال.</label></div><div><input type="radio" name="q12" id="q12_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q12_C" class="opt-label"><b>C)</b> 225,000 ريال.</label></div><div><input type="radio" name="q12" id="q12_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q12_D" class="opt-label"><b>D)</b> 600,000 ريال.</label></div></div></div>
+<div class="q-card" id="q_card_13"><div class="q-head"><span class="q-num">سؤال 13</span><span class="q-cat">استنتاجات التدقيق وعدم التأكد الهام</span></div><p class="q-text">متى يُعد عدم التأكد هاماً وفق النص؟</p><div class="opt-grid"><div><input type="radio" name="q13" id="q13_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q13_A" class="opt-label"><b>A)</b> عندما يظهر في القوائم عدد معين من المؤشرات المالية السلبية.</label></div><div><input type="radio" name="q13" id="q13_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q13_B" class="opt-label"><b>B)</b> عندما تسجل المنشأة خسارة تشغيلية في سنة واحدة.</label></div><div><input type="radio" name="q13" id="q13_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q13_C" class="opt-label"><b>C)</b> عندما تطلب الإدارة من المدقق إدراج فقرة إيضاحية.</label></div><div><input type="radio" name="q13" id="q13_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q13_D" class="opt-label"><b>D)</b> عندما يكون الأثر المتوقع للأحداث أو الظروف على قدرة المنشأة على الاستمرار جوهرياً بحكم المدقق، فيجب الإفصاح عن طبيعته وأثره المتوقع.</label></div></div></div>
+<div class="q-card" id="q_card_14"><div class="q-head"><span class="q-num">سؤال 14</span><span class="q-cat">الإفصاح الكافي والفقرة الإيضاحية</span></div><p class="q-text">إذا كان فرض الاستمرارية ملائماً وأفصحت البيانات إفصاحاً كافياً عن عدم التأكد الهام وخطة الإدارة، فما صيغة الرأي الصحيحة؟</p><div class="opt-grid"><div><input type="radio" name="q14" id="q14_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q14_A" class="opt-label"><b>A)</b> رأي غير متحفظ مع فقرة إيضاحية توجّه الانتباه إلى عدم التأكد الهام وإلى الإيضاح الوارد بالبيانات.</label></div><div><input type="radio" name="q14" id="q14_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q14_B" class="opt-label"><b>B)</b> رأي متحفظ لأن وجود عدم التأكد الهام يوجب التحفظ دائماً.</label></div><div><input type="radio" name="q14" id="q14_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q14_C" class="opt-label"><b>C)</b> الامتناع عن الرأي لأن المستقبل لا يمكن التحقق منه.</label></div><div><input type="radio" name="q14" id="q14_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q14_D" class="opt-label"><b>D)</b> رأي عكسي لأن الشك يمس أساس الإعداد.</label></div></div></div>
+<div class="q-card" id="q_card_15"><div class="q-head"><span class="q-num">سؤال 15</span><span class="q-cat">عدم كفاية الإفصاح</span></div><p class="q-text">لم تفصح شركة عن انتهاء اتفاقياتها التمويلية واستحقاق ديونها وتعذر البديل، مع أن أثر هذا النقص محصور في بند التمويل وبقية القوائم معبّرة بعدالة. ما الرأي المناسب؟</p><div class="opt-grid"><div><input type="radio" name="q15" id="q15_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q15_A" class="opt-label"><b>A)</b> لا حاجة إلى أي تعديل ما دام المدقق قد أشار إلى المشكلة شفهياً.</label></div><div><input type="radio" name="q15" id="q15_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q15_B" class="opt-label"><b>B)</b> رأي عكسي لأن أي نقص في الإفصاح يمس القوائم ككل.</label></div><div><input type="radio" name="q15" id="q15_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q15_C" class="opt-label"><b>C)</b> رأي متحفظ مع بند استثناء يبيّن عدم الإفصاح وعن عدم التأكد الهام.</label></div><div><input type="radio" name="q15" id="q15_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q15_D" class="opt-label"><b>D)</b> رأي غير متحفظ مع فقرة إيضاحية.</label></div></div></div>
+<div class="q-card" id="q_card_16"><div class="q-head"><span class="q-num">سؤال 16</span><span class="q-cat">التأخير الملحوظ في التوقيع</span></div><p class="q-text">بافتراض تأخر توقيع بيانات شركة الأفق أربعة أشهر عن تاريخ الميزانية، وإرجاع الإدارة السبب إلى مفاوضات تمويل جارية، ما الإجراء الصحيح للمدقق؟</p><div class="opt-grid"><div><input type="radio" name="q16" id="q16_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q16_A" class="opt-label"><b>A)</b> لا إجراء، فالتأخير مسألة إدارية لا تخص المدقق.</label></div><div><input type="radio" name="q16" id="q16_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q16_B" class="opt-label"><b>B)</b> دراسة أسباب التأخير، وتقدير الحاجة إلى إجراءات إضافية تغطي ما استجد، وتقييم أثر الأحداث على الرأي في ضوء حالات عدم التأكد.</label></div><div><input type="radio" name="q16" id="q16_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q16_C" class="opt-label"><b>C)</b> إصدار رأي متحفظ تلقائياً لأن التأخير قيد على نطاق التدقيق.</label></div><div><input type="radio" name="q16" id="q16_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q16_D" class="opt-label"><b>D)</b> تأجيل التقرير حتى انتهاء المفاوضات دون إجراء آخر.</label></div></div></div>
+<div class="q-card" id="q_card_17"><div class="q-head"><span class="q-num">سؤال 17</span><span class="q-cat">عدم ملاءمة الفرض والأساس البديل</span></div><p class="q-text">اقتنع المدقق بعد إجراءاته بأن المنشأة لن تتمكن من الاستمرار، والبيانات ما زالت معدّة بافتراض الاستمرارية مع إفصاح كامل. ما الرأي الواجب؟</p><div class="opt-grid"><div><input type="radio" name="q17" id="q17_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q17_A" class="opt-label"><b>A)</b> رأي غير متحفظ مع فقرة إيضاحية لأن الإفصاح كافٍ.</label></div><div><input type="radio" name="q17" id="q17_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q17_B" class="opt-label"><b>B)</b> الامتناع عن الرأي لأن الأمر يتعلق بمستقبل غير قابل للتحقق.</label></div><div><input type="radio" name="q17" id="q17_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q17_C" class="opt-label"><b>C)</b> رأي عكسي، وكفاية الإفصاح لا تغيّر هذا الاستنتاج.</label></div><div><input type="radio" name="q17" id="q17_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q17_D" class="opt-label"><b>D)</b> رأي متحفظ يقتصر على بند الإفصاح الناقص.</label></div></div></div>
+<div class="q-card" id="q_card_18"><div class="q-head"><span class="q-num">سؤال 18</span><span class="q-cat">رفض الإدارة إعداد أو توسيع التقييم</span></div><p class="q-text">رفضت الإدارة توسيع تقييمها من تسعة إلى اثني عشر شهراً، فقرر المدقق إعداد التحليلات المستقبلية بنفسه لتعويض القصور. ما الحكم المهني الصحيح؟</p><div class="opt-grid"><div><input type="radio" name="q18" id="q18_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q18_A" class="opt-label"><b>A)</b> المسار غير صحيح: لا يقع على المدقق استكمال تحليلات الإدارة، وعليه إعادة النظر في تعديل تقريره، مع احتمال كفاية إجراءات أخرى للقناعة.</label></div><div><input type="radio" name="q18" id="q18_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q18_B" class="opt-label"><b>B)</b> المسار صحيح لأن المدقق مسؤول عن الوصول إلى قناعة بأي وسيلة متاحة.</label></div><div><input type="radio" name="q18" id="q18_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q18_C" class="opt-label"><b>C)</b> المسار صحيح بشرط توقيع التحليلات باسم المدقق وحفظها في ملف التدقيق.</label></div><div><input type="radio" name="q18" id="q18_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q18_D" class="opt-label"><b>D)</b> المسار غير صحيح لأنه كان يجب الامتناع عن الرأي فوراً دون تقييم كفاية الإجراءات الأخرى.</label></div></div></div>
+<div class="q-card" id="q_card_19"><div class="q-head"><span class="q-num">سؤال 19</span><span class="q-cat">حالات حدّية في الإفصاح والرأي</span></div><p class="q-text">شركة أفصحت إفصاحاً كاملاً عن دعوى تعادل حقوق الملكية وعن قرض صار مستحقاً فوراً، والفرض ما زال ملائماً في تقدير الإدارة. أي عبارة تعبّر عن المعالجة المهنية الأصح للحالة الحدّية؟</p><div class="opt-grid"><div><input type="radio" name="q19" id="q19_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q19_A" class="opt-label"><b>A)</b> التحفظ واجب لأن تراكم الحالات يمنع الفقرة الإيضاحية.</label></div><div><input type="radio" name="q19" id="q19_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q19_B" class="opt-label"><b>B)</b> الرأي العكسي واجب لأن الدعوى تعادل حقوق الملكية.</label></div><div><input type="radio" name="q19" id="q19_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q19_C" class="opt-label"><b>C)</b> لا يلزم أي تعديل لأن الإفصاح كافٍ.</label></div><div><input type="radio" name="q19" id="q19_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q19_D" class="opt-label"><b>D)</b> الأصل رأي غير متحفظ مع فقرة إيضاحية، وقد يكون الامتناع أنسب إذا تعاظم عدم التأكد بحيث لم يبق أساس يمكن الرأي فيه، وهو تقدير مهني يُوثَّق.</label></div></div></div>
+<div class="q-card" id="q_card_20"><div class="q-head"><span class="q-num">سؤال 20</span><span class="q-cat">الأساس البديل المعترف به</span></div><p class="q-text">أعدّت الإدارة البيانات على أساس بديل معترف به بعد اقتناعها بأن فرض الاستمرارية لا يلائم ظروف المنشأة، وأثبتت إجراءات التدقيق سلامة الأساس وكفاية الإفصاح. ما الرأي المناسب؟</p><div class="opt-grid"><div><input type="radio" name="q20" id="q20_A" value="A" onchange="saveProgress()" class="hidden peer"><label for="q20_A" class="opt-label"><b>A)</b> رأي عكسي لأن ترك فرض الاستمرارية يوجب العكسية دائماً.</label></div><div><input type="radio" name="q20" id="q20_B" value="B" onchange="saveProgress()" class="hidden peer"><label for="q20_B" class="opt-label"><b>B)</b> رأي غير متحفظ، وقد يرى المدقق إضافة فقرة توضيحية توجّه الانتباه إلى الأساس المستخدم.</label></div><div><input type="radio" name="q20" id="q20_C" value="C" onchange="saveProgress()" class="hidden peer"><label for="q20_C" class="opt-label"><b>C)</b> الامتناع عن الرأي لأن الأساس البديل غير قابل للتدقيق.</label></div><div><input type="radio" name="q20" id="q20_D" value="D" onchange="saveProgress()" class="hidden peer"><label for="q20_D" class="opt-label"><b>D)</b> رأي متحفظ لأن التغيير في أساس الإعداد قيد على النطاق.</label></div></div></div>
+            </div>
+
+            <div class="section-box">
+                <h3 class="section-title">ثالثاً: القسم العملي ودراسة الحالة التطبيقية (50 درجة)</h3>
+                <p style="font-size:13.5px; color:#475569; margin-top:0;">يمكنك كتابة إجابة نصية تحليلية لدراسة الحالة أو إدخال القيم الرقمية والحسابية بحسب طبيعة المطلوب:</p>
+                <div style="margin-bottom:18px;">
+                    <label class="field-label">1. احسب الفجوة التمويلية الصافية المتبقية بعد خطة الإدارة، بالريال:</label>
+                    <textarea id="prac1" rows="3" oninput="saveProgress()" class="prac-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                </div>
+                <div>
+                    <label class="field-label">2. احسب الفجوة التمويلية المتبقية إذا أُسقطت إعادة الهيكلة غير الملزمة وأُخذت حصيلة بيع المستودع فقط، بالريال:</label>
+                    <textarea id="prac2" rows="3" oninput="saveProgress()" class="prac-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const EXAM_ID = "CRS-A570";
+        const EXAM_MODE = "official";
+        const STORAGE_KEY = "econoertiqa_offline_exam_CRS-A570_official";
+        const NUM_Q = 20;
+        const TOTAL_SECONDS = 5400;
+        const PRACTICE_KEY_B64 = "";
+        let endTime = 0, timerInterval = null, isSubmitted = false, lastSubmissionObj = null;
+
+        function escHtml(v) {
+            return String(v === null || v === undefined ? "" : v)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function decodeUtf8Base64(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder("utf-8").decode(bytes);
+        }
+
+        function updateMetaLine() {
+            const n = document.getElementById("trainee_name").value.trim();
+            const id = document.getElementById("trainee_id").value.trim();
+            const el = document.getElementById("trainee_meta_line");
+            if (el) el.textContent = "المتدرب: " + n + " | الرقم التدريبي: " + id + " | رمز الامتحان: " + EXAM_ID;
+        }
+
+        function saveProgress() {
+            if (isSubmitted) return;
+            const ans = {};
+            for (let i = 1; i <= NUM_Q; i++) {
+                const ch = document.querySelector('input[name="q' + i + '"]:checked');
+                if (ch) ans["q" + i] = ch.value;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    name: document.getElementById("trainee_name").value.trim(),
+                    id: document.getElementById("trainee_id").value.trim(),
+                    endTime: endTime,
+                    answers: ans,
+                    prac1: document.getElementById("prac1").value,
+                    prac2: document.getElementById("prac2").value,
+                    isSubmitted: false
+                }));
+            } catch (e) {}
+        }
+
+        function startExam() {
+            const n = document.getElementById("trainee_name").value.trim();
+            const id = document.getElementById("trainee_id").value.trim();
+            if (!n || !id) { alert("يرجى إدخال الاسم الثلاثي والرقم التدريبي أولاً."); return; }
+            document.getElementById("login-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+            updateMetaLine();
+            endTime = Date.now() + (TOTAL_SECONDS * 1000);
+            saveProgress();
+            timerInterval = setInterval(tick, 500);
+        }
+
+        function tick() {
+            if (isSubmitted) return;
+            const rem = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+            const h = Math.floor(rem / 3600), m = Math.floor((rem % 3600) / 60), s = rem % 60;
+            document.getElementById("timer").innerText = (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+            if (rem <= 0) submitExam(true);
+        }
+
+        function downloadSubmissionJson() {
+            if (!lastSubmissionObj) return;
+            const safeId = String(lastSubmissionObj.id || "trainee").replace(/[^\w\-]/g, "_");
+            const blob = new Blob([JSON.stringify(lastSubmissionObj, null, 2)], { type: "application/json;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "إجابة_" + EXAM_ID + "_" + safeId + ".json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function resetOfflineExam() {
+            if (!confirm("هل تريد مسح إجاباتك وبدء محاولة تدريبية جديدة؟")) return;
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            location.reload();
+        }
+
+        function evaluatePracticalItem(studentVal, targetVal, maxWeight) {
+            const rawS = String(studentVal === null || studentVal === undefined ? "" : studentVal).trim();
+            const rawT = String(targetVal === null || targetVal === undefined ? "" : targetVal).trim();
+            const numT = Number(rawT.replace(/,/g, ""));
+            const numS = Number(rawS.replace(/,/g, ""));
+            if (rawT !== "" && !isNaN(numT) && rawS !== "" && !isNaN(numS)) {
+                const tol = Math.max(1.0, Math.abs(numT) * 0.005);
+                const ok = Math.abs(numS - numT) <= tol;
+                return { earned: ok ? maxWeight : 0, autoGraded: true, ok: ok };
+            }
+            return { earned: 0, autoGraded: false, ok: false };
+        }
+
+        function submitExam(isForced) {
+            if (!isForced && !confirm("هل أنت متأكد من اعتماد وإنهاء الامتحان؟")) return;
+            isSubmitted = true;
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            clearInterval(timerInterval);
+            document.querySelectorAll("input, textarea").forEach(el => el.disabled = true);
+            const btn = document.getElementById("submit-btn");
+            btn.innerText = "✓ تم اعتماد الامتحان";
+            btn.disabled = true;
+
+            const rawP1 = (document.getElementById("prac1").value || "").trim();
+            const rawP2 = (document.getElementById("prac2").value || "").trim();
+            const numP1 = Number(rawP1.replace(/,/g, ""));
+            const numP2 = Number(rawP2.replace(/,/g, ""));
+            const p1Out = (rawP1 !== "" && !isNaN(numP1)) ? numP1 : (rawP1 || 0);
+            const p2Out = (rawP2 !== "" && !isNaN(numP2)) ? numP2 : (rawP2 || 0);
+
+            const submission = {
+                exam_id: EXAM_ID,
+                name: document.getElementById("trainee_name").value.trim(),
+                id: document.getElementById("trainee_id").value.trim(),
+                prac1: p1Out,
+                prac2: p2Out,
+                answers: {}
+            };
+            for (let i = 1; i <= NUM_Q; i++) {
+                const node = document.querySelector('input[name="q' + i + '"]:checked');
+                submission.answers[i] = node ? node.value : "";
+            }
+            lastSubmissionObj = submission;
+
+            const panel = document.getElementById("result-panel");
+            panel.classList.remove("hidden");
+
+            if (EXAM_MODE === "official" || !PRACTICE_KEY_B64) {
+                downloadSubmissionJson();
+                panel.innerHTML =
+                    '<h3 style="margin:0 0 8px 0; color:#065f46;">✅ تم إنهاء الامتحان وتنزيل ملف الإجابة الرسمي بنجاح</h3>' +
+                    '<p style="margin:0 0 12px 0; color:#0f172a;">يرجى إرسال ملف الإجابة (<code>.json</code>) الذي تم تنزيله إلى إدارة المعهد ليتم تصحيحه آلياً وإصدار تقرير التغذية الراجعة السقراطية.</p>' +
+                    '<div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">' +
+                    '<button type="button" onclick="downloadSubmissionJson()" class="btn btn-primary">📥 إعادة تحميل ملف الإجابة (.json)</button>' +
+                    '<button type="button" onclick="window.print()" class="btn btn-muted">🖨️ طباعة نسخة من إجاباتي</button>' +
+                    '</div>';
+                panel.scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+
+            // الوضع التدريبي الذاتي: تصحيح فوري وتغذية راجعة سقراطية أوفلاين
+            const keyData = JSON.parse(decodeUtf8Base64(PRACTICE_KEY_B64));
+            const w = Number(keyData.mcq_weight || (50.0 / Math.max(1, NUM_Q)));
+            let mcqScore = 0;
+            let qItemsHtml = "";
+            (keyData.questions || []).forEach(q => {
+                const stuAns = String(submission.answers[q.q_num] || "").trim().toUpperCase();
+                const corr = String(q.correct || "").trim().toUpperCase();
+                const isOk = (stuAns === corr && corr !== "");
+                if (isOk) mcqScore += w;
+                qItemsHtml +=
+                    '<div class="fb-item ' + (isOk ? 'fb-ok' : 'fb-bad') + '">' +
+                    '<div><strong>' + (isOk ? '✅' : '❌') + ' س' + q.q_num + ' (' + escHtml(q.category) + '):</strong> ' + escHtml(q.text) + '</div>' +
+                    '<div style="font-size:13.5px; margin-top:4px;">إجابتك: <strong>' + escHtml(stuAns || 'فارغ') + '</strong> | الإجابة الصحيحة: <strong>' + escHtml(corr) + '</strong></div>' +
+                    '<div style="font-size:13.5px; margin-top:6px; color:#334155;"><strong>💡 التعليل السقراطي:</strong> ' + escHtml(q.rationale) + '</div>' +
+                    '</div>';
+            });
+            mcqScore = Math.round(mcqScore * 100) / 100;
+
+            const p1Info = (keyData.practical && keyData.practical.p1) || {};
+            const p2Info = (keyData.practical && keyData.practical.p2) || {};
+            const ev1 = evaluatePracticalItem(rawP1, p1Info.correct_value, Number(p1Info.weight || 25));
+            const ev2 = evaluatePracticalItem(rawP2, p2Info.correct_value, Number(p2Info.weight || 25));
+            const pracScore = Math.round((ev1.earned + ev2.earned) * 100) / 100;
+            const totalScore = Math.round((mcqScore + pracScore) * 100) / 100;
+            const anyManualText = (!ev1.autoGraded || !ev2.autoGraded);
+
+            panel.innerHTML =
+                '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">' +
+                '<div><h3 style="margin:0; color:#065f46;">🎓 نتيجة الاختبار التدريبي الذاتي والتغذية الراجعة السقراطية</h3>' +
+                '<div style="font-size:14px; color:#334155; margin-top:4px;">الاختيار من متعدد: <strong>' + mcqScore + '/50</strong> | القسم العملي (المُقيّم رقمياً): <strong>' + pracScore + '/50</strong> | المجموع: <strong style="font-size:18px; color:#047857;">' + totalScore + '/100</strong></div>' +
+                (anyManualText ? '<div style="font-size:12.5px; color:#92400e; margin-top:4px;">ملاحظة: الأسئلة العملية النصية (دراسة الحالة) تُقارن ذاتياً بالإجابة النموذجية أدناه.</div>' : '') +
+                '</div>' +
+                '<div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                '<button type="button" onclick="window.print()" class="btn btn-primary">🖨️ طباعة التقرير</button>' +
+                '<button type="button" onclick="resetOfflineExam()" class="btn btn-warn">🔄 إعادة المحاولة</button>' +
+                '</div></div>' +
+                '<div class="fb-item" style="background:#fffbeb; border-color:#f59e0b;">' +
+                '<strong>📌 مقارنة القسم العملي بالإجابة النموذجية المعتمدة:</strong>' +
+                '<div style="margin-top:6px;">1) ' + escHtml(p1Info.title) + '<br>إجابتك: <code>' + escHtml(rawP1 || 'فارغ') + '</code> | النموذج المعتمد: <strong>' + escHtml(p1Info.correct_value) + '</strong></div>' +
+                '<div style="margin-top:6px;">2) ' + escHtml(p2Info.title) + '<br>إجابتك: <code>' + escHtml(rawP2 || 'فارغ') + '</code> | النموذج المعتمد: <strong>' + escHtml(p2Info.correct_value) + '</strong></div>' +
+                '</div>' +
+                '<h4 style="margin:14px 0 10px 0; color:#0f172a;">تفصيل الأسئلة والتعليل السقراطي:</h4>' + qItemsHtml;
+            panel.scrollIntoView({ behavior: "smooth" });
+        }
+
+        window.onload = function() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const st = JSON.parse(saved);
+                    if (st && !st.isSubmitted && st.name && st.id) {
+                        document.getElementById("trainee_name").value = st.name;
+                        document.getElementById("trainee_id").value = st.id;
+                        document.getElementById("prac1").value = st.prac1 || "";
+                        document.getElementById("prac2").value = st.prac2 || "";
+                        if (st.answers) {
+                            for (const k in st.answers) {
+                                const r = document.querySelector('input[name="' + k + '"][value="' + st.answers[k] + '"]');
+                                if (r) r.checked = true;
+                            }
+                        }
+                        endTime = st.endTime || (Date.now() + TOTAL_SECONDS * 1000);
+                        document.getElementById("login-screen").classList.add("hidden");
+                        document.getElementById("exam-screen").classList.remove("hidden");
+                        updateMetaLine();
+                        timerInterval = setInterval(tick, 500);
+                    }
+                }
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
